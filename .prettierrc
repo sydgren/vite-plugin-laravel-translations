@@ -5,10 +5,6 @@
   "printWidth": 160,
   "endOfLine": "auto",
   "tabWidth": 2,
-  "experimentalBabelParserPluginsList": [
-    "jsx",
-    "typescript"
-  ],
   "singleAttributePerLine": true,
   "bracketSpacing": true,
   "bracketSameLine": false
