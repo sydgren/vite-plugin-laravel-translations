@@ -2,7 +2,7 @@ import { sep } from "node:path";
 import { determineLaravelVersion, getLangDir } from "./laravel";
 import { buildTranslations } from "./loader";
 import type { TranslationConfiguration } from "../types";
-import type { HmrContext, Plugin } from "vite";
+import type { Plugin } from "vite";
 
 /** Vite reports watched files with posix separators, so compare on those. */
 const toPosixPath = (path: string): string => (sep === "/" ? path : path.replaceAll(sep, "/"));
@@ -37,12 +37,17 @@ export default function laravelTranslations(pluginConfiguration: TranslationConf
       };
     },
 
-    handleHotUpdate(context: HmrContext) {
-      const file = toPosixPath(context.file);
+    hotUpdate({ file, server }) {
+      // # Guard: hotUpdate runs once per environment (client, ssr, ...); restart only once
+      if (this.environment.name !== "client") {
+        return;
+      }
+
+      const changedFile = toPosixPath(file);
 
       // # Trigger: Server Restart to pick up changes on file match
-      if (file.startsWith(`${watchedDirectory}/`) && watchedExtensions.some((extension) => file.endsWith(extension))) {
-        context.server.restart();
+      if (changedFile.startsWith(`${watchedDirectory}/`) && watchedExtensions.some((extension) => changedFile.endsWith(extension))) {
+        server.restart();
       }
     },
   };
