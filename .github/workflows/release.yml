@@ -15,7 +15,7 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@v5
         id: release
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -29,17 +29,18 @@ jobs:
       # Required for npm Trusted Publishing (OIDC) and provenance
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: ${{ vars.PNPM_VERSION || 10 }}
+      # pnpm version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      # No dependency cache here: a publishing job must not restore
+      # state that other workflows could have written (cache poisoning).
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ vars.NODE_VERSION || '24' }}
           registry-url: "https://registry.npmjs.org"
-          cache: pnpm
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
