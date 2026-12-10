@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/sydgren/vite-plugin-laravel-translations/compare/vite-plugin-laravel-translations-v1.0.2...vite-plugin-laravel-translations-v1.0.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* migrate to Vite's hotUpdate hook and update toolchain ([#7](https://github.com/sydgren/vite-plugin-laravel-translations/issues/7)) ([a450bb2](https://github.com/sydgren/vite-plugin-laravel-translations/commit/a450bb25f465f08364b44a5561a2e60a60bbb0c0))
+
 ## [1.0.2](https://github.com/sydgren/vite-plugin-laravel-translations/compare/vite-plugin-laravel-translations-v1.0.1...vite-plugin-laravel-translations-v1.0.2) (2026-09-17)
 
 
